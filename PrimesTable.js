@@ -1,6 +1,7 @@
 export function generateListOfPrimes(n) {
     const primes = [2];
 
+    // Validate the input
     if (n === 0) {
         return [];
     }
@@ -59,4 +60,17 @@ export function generateMultiplicationTable(numbersList) {
         table.push(row);
     }
     return table;
+}
+
+export function generatePrimesMultiplicationTable(n) {
+    // Validate the input
+    if (n === 0) {
+        return [];
+    }
+    else if (typeof n !== 'number' || !Number.isInteger(n) || n < 0) {
+        throw new Error('Input must be a positive integer');
+    }
+
+    const primes = generateListOfPrimes(n);
+    return generateMultiplicationTable(primes);
 }

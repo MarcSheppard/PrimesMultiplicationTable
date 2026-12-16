@@ -1,5 +1,5 @@
 import { test, expect } from 'vitest';
-import { generateListOfPrimes, generateMultiplicationTable } from '../PrimesTable.js';
+import { generateListOfPrimes, generateMultiplicationTable, generatePrimesMultiplicationTable } from '../PrimesTable.js';
 
 test('generateListOfPrimes returns the first prime numbers', () => {
     const expectedPrimes = [2];
@@ -89,4 +89,48 @@ test('generateMultiplicationTable returns an empty table for an empty list of nu
 test('generateMultiplicationTable throws an error for a list containing non-numbers', () => {
     const numbersList = [1, 2, '3', 4];
     expect(() => generateMultiplicationTable(numbersList)).toThrow('All elements in the list must be numbers');
+});
+
+test('generatePrimesMultiplicationTable returns the correct multiplication table for the first prime number', () => {
+    const expectedTable = [
+        [1, 2],
+        [2, 4]
+    ];
+    expect(generatePrimesMultiplicationTable(1)).toEqual(expectedTable);
+});
+
+test('generatePrimesMultiplicationTable returns the correct multiplication table for the first 2 prime numbers', () => {
+    const expectedTable = [
+        [1, 2, 3],
+        [2, 4, 6],
+        [3, 6, 9]
+    ];
+    expect(generatePrimesMultiplicationTable(2)).toEqual(expectedTable);
+});
+
+test('generatePrimesMultiplicationTable returns the correct multiplication table for the first 3 prime numbers', () => {
+    const expectedTable = [
+        [1, 2, 3, 5],
+        [2, 4, 6, 10],
+        [3, 6, 9, 15],
+        [5, 10, 15, 25]
+    ];
+    expect(generatePrimesMultiplicationTable(3)).toEqual(expectedTable);
+});
+
+test('generatePrimesMultiplicationTable returns an empty table for n = 0', () => {
+    const expectedTable = [];
+    expect(generatePrimesMultiplicationTable(0)).toEqual(expectedTable);
+});
+
+test('generatePrimesMultiplicationTable throws an error for n < 0', () => {
+    expect(() => generatePrimesMultiplicationTable(-5)).toThrow('Input must be a positive integer');
+});
+
+test('generatePrimesMultiplicationTable throws an error for non-integer input', () => {
+    expect(() => generatePrimesMultiplicationTable(5.5)).toThrow('Input must be a positive integer');
+});
+
+test('generatePrimesMultiplicationTable throws an error for non-number input', () => {
+    expect(() => generatePrimesMultiplicationTable('10')).toThrow('Input must be a positive integer');
 });
