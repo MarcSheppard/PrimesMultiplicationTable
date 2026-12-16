@@ -1,5 +1,5 @@
 import { test, expect } from 'vitest';
-import { generateListOfPrimes, generateMultiplicationTable, generatePrimesMultiplicationTable } from '../PrimesTable.js';
+import { generateListOfPrimes, generateMultiplicationTable, generatePrimesMultiplicationTable, printTable } from '../PrimesTable.js';
 
 test('generateListOfPrimes returns the first prime numbers', () => {
     const expectedPrimes = [2];
@@ -133,4 +133,26 @@ test('generatePrimesMultiplicationTable throws an error for non-integer input', 
 
 test('generatePrimesMultiplicationTable throws an error for non-number input', () => {
     expect(() => generatePrimesMultiplicationTable('10')).toThrow('Input must be a positive integer');
+});
+
+test('printTable prints a message for an empty table', () => {
+    const table = [];
+    expect(printTable(table)).toEqual("No primes to display.");
+});
+
+test('printTable prints the multiplication table with proper formatting', () => {
+    const table = [
+        [1, 2, 3, 5],
+        [2, 4, 6, 10],
+        [3, 6, 9, 15],
+        [5, 10, 15, 25]
+    ];
+
+    const expectedTable =
+        "|\t|2\t|3\t|5\n" +
+        "|2\t|4\t|6\t|10\n" +
+        "|3\t|6\t|9\t|15\n" +
+        "|5\t|10\t|15\t|25";
+
+    expect(printTable(table)).toBe(expectedTable);
 });

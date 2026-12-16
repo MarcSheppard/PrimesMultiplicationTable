@@ -74,3 +74,21 @@ export function generatePrimesMultiplicationTable(n) {
     const primes = generateListOfPrimes(n);
     return generateMultiplicationTable(primes);
 }
+
+export function printTable(table) {
+    if (table.length === 0) {
+        return 'No primes to display.';
+    }
+
+    return table
+        .map((row, index) => {
+            const formattedRow = [...row];
+
+            if (index === 0) {
+                formattedRow[0] = '';
+            }
+
+            return "|" + formattedRow.join('\t|');
+        })
+        .join('\n');
+}
