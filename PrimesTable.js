@@ -1,0 +1,25 @@
+export function generateListOfPrimes(n) {
+    const primes = [2];
+
+    if (n < 1) {
+        return [];
+    }
+
+    // Check for odd numbers starting from 3 up to n
+    let number = 3;
+    while(primes.length < n) {
+        let isPrime = true;
+        // Check divisibility against previously found primes up to the square root of i
+        for (let primesIndex = 0; primesIndex < primes.length && primes[primesIndex] <= Math.sqrt(number); primesIndex++) {
+            if (number % primes[primesIndex] === 0) {
+                isPrime = false;
+                break;
+            }  
+        }
+        if (isPrime) {
+            primes.push(number);
+        }
+        number += 2; // Increment by 2 to check only odd numbers
+    }
+    return primes;
+}
