@@ -9,8 +9,9 @@ export function generateListOfPrimes(n) {
     let number = 3;
     while(primes.length < n) {
         let isPrime = true;
-        // Check divisibility against previously found primes up to the square root of i
-        for (let primesIndex = 0; primesIndex < primes.length && primes[primesIndex] <= Math.sqrt(number); primesIndex++) {
+        // Check divisibility against previously found primes up to the square root of the current number
+        // we only check odd numbers, so we can skip the first prime (2) and start checking from the second prime (3)
+        for (let primesIndex = 1; primesIndex < primes.length && primes[primesIndex] <= Math.sqrt(number); primesIndex++) {
             if (number % primes[primesIndex] === 0) {
                 isPrime = false;
                 break;
