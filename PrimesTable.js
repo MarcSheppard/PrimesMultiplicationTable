@@ -1,8 +1,11 @@
 export function generateListOfPrimes(n) {
     const primes = [2];
 
-    if (n < 1) {
+    if (n === 0) {
         return [];
+    }
+    else if (typeof n !== 'number' || !Number.isInteger(n) || n < 0) {
+        throw new Error('Input must be a positive integer');
     }
 
     // Check for odd numbers starting from 3 up to n

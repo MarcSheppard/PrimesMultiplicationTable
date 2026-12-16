@@ -20,8 +20,16 @@ test('generateListOfPrimes returns an empty array for n = 0', () => {
     expect(generateListOfPrimes(0)).toEqual([]);
 });
 
-test('generateListOfPrimes returns an empty array for n < 0', () => {
-    expect(generateListOfPrimes(-5)).toEqual([]);
+test('generateListOfPrimes throws an error for n < 0', () => {
+    expect(() => generateListOfPrimes(-5)).toThrow('Input must be a positive integer');
+});
+
+test('generateListOfPrimes throws an error for non-integer input', () => {
+    expect(() => generateListOfPrimes(5.5)).toThrow('Input must be a positive integer');
+});
+
+test('generateListOfPrimes throws an error for non-number input', () => {
+    expect(() => generateListOfPrimes('10')).toThrow('Input must be a positive integer');
 });
 
 test('generateMultiplicationTable returns the correct multiplication table for a list of numbers', () => {
