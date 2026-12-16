@@ -24,3 +24,36 @@ export function generateListOfPrimes(n) {
     }
     return primes;
 }
+
+// takes a list of numbers and returns a multiplication table for those numbers with the row and column headers
+export function generateMultiplicationTable(numbersList) {
+    const table = [];
+    if (numbersList.length === 0) {
+        return table;
+    }
+
+    // Add headders to the table
+    const row = [1];
+    for (let i = 0; i < numbersList.length; i++) {
+        // Validate that each element in the list is a number
+        if (typeof numbersList[i] !== 'number') {
+            throw new Error('All elements in the list must be numbers');
+        }
+
+        row.push(numbersList[i]);
+    }
+    table.push(row);
+
+    // Fill in the multiplication results rows
+    for (let i = 0; i < numbersList.length; i++) {
+        const row = [];
+        row.push(numbersList[i]);   // Add the row header
+
+        // Add the multiplication results for the current row
+        for (let j = 0; j < numbersList.length; j++) {
+            row.push(numbersList[i] * numbersList[j]);
+        }
+        table.push(row);
+    }
+    return table;
+}
