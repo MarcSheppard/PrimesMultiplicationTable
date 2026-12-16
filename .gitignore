@@ -1,0 +1,11 @@
+# Node.js dependencies
+node_modules/
+
+# Environment variables
+.env
+
+# Test coverage reports
+coverage/
+
+# Debug logs
+npm-debug.log*

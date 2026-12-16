@@ -1,0 +1,25 @@
+{
+  "name": "primesmultiplicationtable",
+  "version": "1.0.0",
+  "description": "A small coding project for a technical assesment to showcase my coding and problem solving skills.",
+  "main": "index.js",
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MarcSheppard/PrimesMultiplicationTable.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/MarcSheppard/PrimesMultiplicationTable/issues"
+  },
+  "homepage": "https://github.com/MarcSheppard/PrimesMultiplicationTable#readme",
+  "devDependencies": {
+    "vitest": "^5.1.2"
+  }
+}
