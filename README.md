@@ -38,25 +38,6 @@ node index.js 10
 |7      |14     |21     |35     |49     |77
 |11     |22     |33     |55     |77     |121
 
-## Input validation
-Run the application using:
-
-node index.js <number>
-
-Replace <number> with the maximum value to use when generating the prime numbers.
-
-For example:
-
-node index.js 10
-
-## Example output
-
-    |2   |3   |5   |7
-|2  |4   |6   |10  |14
-|3  |6   |9   |15  |21
-|5  |10  |15  |25  |35
-|7  |14  |21  |35  |49
-
 ## Running the tests
 
 The project uses Vitest for unit testing.
@@ -96,6 +77,11 @@ The multiplication table is generated from the resulting prime number list.
 The output is formatted for display in the terminal.
 
 Unit tests cover the expected functionality and relevant edge cases.
+
+## What went well
+This project came together smoothly with minimimal rewiting.
+The code robustly handles invalid inputs.
+The code runs very quickly for inputs within 1000.
 
 ## possible improvments
 
